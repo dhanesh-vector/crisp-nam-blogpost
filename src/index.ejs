@@ -1,38 +1,72 @@
 <!DOCTYPE html>
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=1300">
   <style id="distill-article-specific-styles">
-    <%= require("raw-loader!./style.css") %>
+    <%=require("raw-loader!./style.css") %>
   </style>
   <style>
     /* Override default list styling to prevent double bullets */
-    d-contents ul, d-contents li {
+    d-contents ul,
+    d-contents li {
       list-style-type: none !important;
     }
+
     d-contents li::marker {
       display: none !important;
       content: '' !important;
+    }
+
+    /* Add some spacing for equations */
+    .equation {
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .arch-text {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 24px;
+      font-weight: bold;
+      fill: #555;
+    }
+
+    .features rect,
+    .feature-nets rect,
+    .representations rect,
+    .projections rect,
+    .risks rect {
+      filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.1));
+      transition: all 0.3s ease;
+    }
+
+    .features rect:hover,
+    .feature-nets rect:hover,
+    .representations rect:hover {
+      transform: scale(1.05);
+      filter: drop-shadow(4px 4px 4px rgba(0, 0, 0, 0.2));
     }
   </style>
   <script src="https://distill.pub/template.v2.js"></script>
   <!-- Bundle will be automatically injected here by webpack -->
 </head>
+
 <body>
 
-<d-front-matter>
-  <script type="text/json">{
-  "title": "AI Engineering blog post",
-  "description": "Sample blog post for AI Engineering",
+  <d-front-matter>
+    <script type="text/json">{
+  "title": "CRISP-NAM: When Survival Models Need to See the Whole Picture",
+  "description": "Interpretable Deep Learning for Competing Risks in Healthcare",
   "authors": [
     {
-      "author": "John Doe",
-      "authorURL": "https://john.doe",
+      "author": "Dhanesh Ramachandram",
+      "authorURL": "https://vectorinstitute.ai",
       "affiliation": "Vector Institute",
       "affiliationURL": "https://vectorinstitute.ai"
-    }, {
-      "author": "Jane Doe",
-      "authorURL": "http://www.jane.doe",
+    },
+    {
+      "author": "Ananya Raval",
+      "authorURL": "https://vectorinstitute.ai",
       "affiliation": "Vector Institute",
       "affiliationURL": "https://vectorinstitute.ai"
     }
@@ -44,180 +78,626 @@
     ]
   }
   }</script>
-</d-front-matter>
+  </d-front-matter>
 
-<d-title>
-  <h1>AI Engineering blog post</h1>
-  <p>
-    Blog posts are a great way to share your ideas with the world. They can be used to showcase our work, especially important results to the broader community.
-  </p>
-</d-title>
+  <d-title>
+    <h1>CRISP-NAM: When Survival Models Need to See the Whole Picture</h1>
+    <p>Interpretable Deep Learning for Competing Risks in Healthcare</p>
+  </d-title>
 
-<d-byline></d-byline>
+  <d-byline></d-byline>
 
-<d-article>
-  <d-contents>
-    <nav class="toc figcaption">
-      <h4>Table of Contents</h4>
-      <div class="toc-section"><a href="#overview">An overview of the cool AI Engineering project!</a>
-        <ul>
-          <li><a href="#methods">Methods</a></li>
-          <li><a href="#results">Results</a></li>
-        </ul>
-      </div>
-      <div class="toc-section"><a href="#visualization">Visualizations</a>
-        <ul>
-          <li><a href="#visualization">Full-Width Image Example</a></li>
-          <li><a href="#full-width-demo">Full-Width Interactive Visualization</a></li>
-          <li><a href="#neural-network-viz">Regular Width Interactive Visualization</a></li>
-        </ul>
-      </div>
-      <div class="toc-section"><a href="#conclusion">Conclusion: How did the project create impact?</a></div>
-    </nav>
-    <div class="toc-line"></div>
-  </d-contents>
+  <d-article>
+    <d-contents>
+      <nav class="toc figcaption">
+        <h4>Table of Contents</h4>
+        <div class="toc-section"><a href="#introduction">The Problem: Multiple Event Types</a></div>
+        <div class="toc-section"><a href="#primer">Primer on Survival Analysis</a></div>
+        <div class="toc-section"><a href="#nams">Neural Additive Models</a></div>
+        <div class="toc-section"><a href="#architecture">CRISP-NAM Architecture</a></div>
+        <div class="toc-section"><a href="#training">Training</a></div>
+        <div class="toc-section"><a href="#interpretability">Interpretability</a></div>
+        <div class="toc-section"><a href="#experiments">Experiments</a></div>
+        <div class="toc-section"><a href="#results">Results</a></div>
+        <div class="toc-section"><a href="#shape-analysis">Shape Function Analysis</a></div>
+        <div class="toc-section"><a href="#positioning">Model Landscape</a></div>
+        <div class="toc-section"><a href="#conclusion">Conclusion</a></div>
+      </nav>
+      <div class="toc-line"></div>
+    </d-contents>
 
-  <h2 id="overview">An overview of the cool AI Engineering project!!</h2>
+    <h2 id="introduction">The Problem: Multiple Event Types in Survival Analysis</h2>
+    <p>
+      Consider a clinician managing patients with advanced liver disease. The goal is to predict outcomes, but patients
+      face more than one possible endpoint. Some will pass away while waiting for treatment; others will receive a liver
+      transplant. These events <em>compete</em> with each other: once a patient receives a transplant, they exit the
+      risk set for waiting-list mortality, and vice versa.
+    </p>
+    <p>
+      This is the problem of <strong>competing risks</strong>, and it appears throughout medicine:
+    </p>
+    <ul>
+      <li>Cancer patients may die from their malignancy or from other causes</li>
+      <li>Heart disease patients face cardiovascular events or non-cardiac mortality</li>
+      <li>Hospitalized patients may be discharged or die during their stay</li>
+    </ul>
+    <p>
+      Traditional survival models that predict time-to-event were not designed to handle this complexity. While deep
+      learning has introduced powerful approaches to survival analysis, most operate as black boxes, providing
+      predictions without explanations.
+    </p>
+    <p>
+      <strong>CRISP-NAM addresses this gap.</strong> It is a neural network architecture that handles competing risks
+      while maintaining full interpretability, allowing practitioners to examine exactly how each feature influences
+      each type of risk.
+    </p>
 
-  <p>Explanations of the approaches! <d-cite key="rumelhart1986learning"/></p>
+    <hr>
 
-  <h3 id="methods">Methods</h3>
+    <h2 id="primer">A Quick Primer on Survival Analysis</h2>
+    <p>Before describing our approach, we establish some foundations.</p>
 
-  <p>Details on the methods used in the project</p>
+    <h3>The Hazard Function</h3>
+    <p>
+      Central to survival analysis is the <strong>hazard function</strong> <d-math>h(t)</d-math>, which represents the
+      instantaneous risk of an event at time <d-math>t</d-math>, conditional on survival up to that point. It answers:
+      "Given survival to time <d-math>t</d-math>, what is the instantaneous failure rate?"
+    </p>
+    <p>Currently, the classic <strong>Cox Proportional Hazards</strong> model relates covariates to this hazard:</p>
+    <d-math block>h(t \mid X) = h_0(t) \cdot \exp(\beta^\top X)</d-math>
+    <p>
+      Here, <d-math>h_0(t)</d-math> is the baseline hazard common to all subjects, and <d-math>\exp(\beta^\top
+        X)</d-math> is a subject-specific multiplier based on covariates. A coefficient <d-math>\beta_i = 0.7</d-math>
+      corresponds to a hazard ratio of <d-math>\exp(0.7) \approx 2</d-math>, indicating a doubling of risk.
+    </p>
+    <blockquote>
+      <strong>The proportional hazards assumption:</strong> This model assumes that the hazard ratio between any two
+      subjects remains constant over time. Covariates may double your risk relative to another subject, but that
+      multiplicative effect persists regardless of the time horizon.
+    </blockquote>
 
-  <h3 id="results">Results</h3>
+    <h3>The Competing Risks Extension</h3>
+    <p>
+      With competing risks, we require separate hazard functions for each event type. For event type <d-math>k</d-math>,
+      the <strong>cause-specific hazard</strong> is defined as:
+    </p>
+    <d-math block>\lambda_k(t|\mathbf{x}) = \lim_{\Delta t \to 0} \frac{P(t \leq T < t + \Delta t, E=k \mid T \geq t,
+        \mathbf{x})}{\Delta t}</d-math>
+        <p>
+          This represents the instantaneous rate of experiencing event <d-math>k</d-math> at time <d-math>t</d-math>,
+          among subjects still at risk.
+        </p>
+        <p>
+          The key insight is that these hazards interact through the risk set. A high hazard for one event can
+          effectively reduce the observed rate of another, not through a causal mechanism, but because experiencing one
+          event removes subjects from the risk pool for competing events.
+        </p>
 
-  <p>Key findings and results from our experiments and analysis</p>
+        <hr>
 
-  <!-- Full width image example -->
-  <figure class="l-screen" style="width: 100%; margin: 20px 0; padding: 0;" id="visualization">
-    <h2 style="text-align: center;">Full-Width Image Example</h2>
-    <!-- Create a placeholder full-width image with gradient background -->
-    <div style="width: 100%; height: 300px; background: linear-gradient(90deg, #134e5e 0%, #71b280 100%); display: flex; justify-content: center; align-items: center; color: white; font-size: 24px; letter-spacing: 2px;">
-      FULL WIDTH IMAGE EXAMPLE
-    </div>
-    <figcaption style="margin-top: 20px; text-align: left; max-width: 800px; margin-left: auto; margin-right: auto;">
-      <p>This image takes up the full width of the screen. This approach is perfect for large diagrams, hero images, or any visual element that benefits from maximum horizontal space.</p>
-    </figcaption>
-  </figure>
+        <h2 id="nams">Neural Additive Models: Combining Flexibility with Interpretability</h2>
+        <p>Before explaining CRISP-NAM, we review its foundation: <strong>Neural Additive Models (NAMs)</strong>.</p>
 
-  <!-- Regular width image example -->
-  <h2 style="text-align: center;">Regular Width Image</h2>
-  <figure style="text-align: center; margin: 30px auto;">
-    <!-- Create a placeholder regular-width image with different gradient background -->
-    <div style="width: 100%; max-width: 600px; height: 250px; margin: 0 auto; background: linear-gradient(45deg, #3a6186 0%, #89253e 100%); display: flex; justify-content: center; align-items: center; color: white; font-size: 24px; letter-spacing: 2px;">
-      REGULAR WIDTH IMAGE
-    </div>
-    <figcaption style="margin-top: 10px; text-align: center; max-width: 600px; margin-left: auto; margin-right: auto;">
-      <p>This image uses the standard width of the content area. It's suitable for most images that don't require extra horizontal space.</p>
-    </figcaption>
-  </figure>
+        <h3>The GAM Heritage</h3>
+        <p>
+          Generalized Additive Models (GAMs) have been a statistical mainstay for decades. Rather than assuming linear
+          covariate effects, GAMs allow each feature to have its own flexible shape function:
+        </p>
+        <d-math block>g(\mathbb{E}[Y]) = \beta_0 + f_1(x_1) + f_2(x_2) + \cdots + f_p(x_p)</d-math>
+        <p>
+          Each <d-math>f_i</d-math> can be any smooth function, capturing non-linear patterns such as thresholds,
+          curves, and saturation effects that linear models cannot represent. Because effects are <em>additive</em>,
+          each <d-math>f_i</d-math> can be plotted separately, providing direct insight into how that feature
+          contributes to predictions.
+        </p>
 
-  <!-- Full Screen Visualization using exact Distill structure -->
-  <hr style="grid-column: screen; margin-top: 50px; margin-bottom: 50px;">
+        <h3>Neural Networks as Shape Functions</h3>
+        <p>
+          NAMs replace traditional spline-based shape functions with small neural networks, one per feature. Each
+          network <d-math>f_i</d-math> takes a single feature value and outputs its contribution to the prediction.
+        </p>
+        <div id="nam-structure-diagram" style="width: 100%; height: 400px; margin: 20px 0;"></div>
+        <p>Why use neural networks instead of splines?</p>
+        <ol>
+          <li><strong>Automatic feature learning</strong>: No need to pre-specify degrees of freedom or knot locations
+          </li>
+          <li><strong>Standard regularization</strong>: Dropout and weight decay integrate naturally</li>
+          <li><strong>GPU acceleration</strong>: Efficient scaling to large datasets</li>
+        </ol>
+        <p>
+          The key constraint of NAMs is what they <em>exclude</em>: feature interactions. This restriction is precisely
+          what enables interpretability, as each feature's effect can be analyzed in isolation.
+        </p>
 
-  <h2 id="full-width-demo">Full-Width Interactive Visualization</h2>
+        <hr>
 
-  <p>This example demonstrates a visualization that spans the full width of the screen, using the proper Distill template structure.</p>
+        <h2 id="architecture">CRISP-NAM Architecture</h2>
+        <p>
+          CRISP-NAM extends the NAM framework to competing risks survival analysis. The architecture consists of three
+          main components:
+        </p>
 
-  <figure class="l-screen" style="width: 100%; margin: 0; padding: 0;">
-    <!-- Simple interactive visualization with simplified direct approach -->
-    <div style="width: 100%; height: 400px; background-color: #f0f0f0; display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden;" id="interactive-vis">
-      <div style="position: relative; width: 100%; height: 300px; max-width: 1200px; margin: 0 auto; display: flex; justify-content: center; align-items: center; overflow: hidden;">
-        <!-- The slider container -->
-        <div id="carousel-container" style="width: 100%; height: 100%; position: relative; overflow: hidden;">
-          <!-- The slider -->
-          <div id="carousel-slider" style="display: flex; position: absolute; left: 0; transition: left 0.3s ease;">
-            <div class="carousel-item" style="flex: 0 0 auto; width: 200px; height: 200px; margin: 0 10px; background-color: #ef5350; border-radius: 8px; display: flex; justify-content: center; align-items: center; color: white; font-weight: bold; cursor: pointer;">Concept 1</div>
-            <div class="carousel-item" style="flex: 0 0 auto; width: 200px; height: 200px; margin: 0 10px; background-color: #42a5f5; border-radius: 8px; display: flex; justify-content: center; align-items: center; color: white; font-weight: bold; cursor: pointer;">Concept 2</div>
-            <div class="carousel-item" style="flex: 0 0 auto; width: 200px; height: 200px; margin: 0 10px; background-color: #66bb6a; border-radius: 8px; display: flex; justify-content: center; align-items: center; color: white; font-weight: bold; cursor: pointer;">Concept 3</div>
-            <div class="carousel-item" style="flex: 0 0 auto; width: 200px; height: 200px; margin: 0 10px; background-color: #ffca28; border-radius: 8px; display: flex; justify-content: center; align-items: center; color: white; font-weight: bold; cursor: pointer;">Concept 4</div>
-            <div class="carousel-item" style="flex: 0 0 auto; width: 200px; height: 200px; margin: 0 10px; background-color: #7e57c2; border-radius: 8px; display: flex; justify-content: center; align-items: center; color: white; font-weight: bold; cursor: pointer;">Concept 5</div>
-            <div class="carousel-item" style="flex: 0 0 auto; width: 200px; height: 200px; margin: 0 10px; background-color: #ec407a; border-radius: 8px; display: flex; justify-content: center; align-items: center; color: white; font-weight: bold; cursor: pointer;">Concept 6</div>
-            <div class="carousel-item" style="flex: 0 0 auto; width: 200px; height: 200px; margin: 0 10px; background-color: #ffa726; border-radius: 8px; display: flex; justify-content: center; align-items: center; color: white; font-weight: bold; cursor: pointer;">Concept 7</div>
+        <!-- Architecture Diagram Placeholder (Preserving existing diagram structure) -->
+        <figure>
+          <div style="text-align: center;">
+            <div id="arch-diagram" style="width: 100%; height: 600px; overflow: visible;"></div>
+            <script>
+              // Script for architecture diagram rendering would typically be here or in external file
+            </script>
           </div>
-        </div>
-      </div>
-      <div style="margin-top: 20px; display: flex; gap: 10px;">
-        <button id="carousel-prev" style="padding: 8px 16px; background-color: #2196f3; color: white; border: none; border-radius: 4px; cursor: pointer; transition: opacity 0.3s;">← Previous</button>
-        <span id="carousel-indicator" style="padding: 8px 16px; font-weight: bold;"></span>
-        <button id="carousel-next" style="padding: 8px 16px; background-color: #2196f3; color: white; border: none; border-radius: 4px; cursor: pointer; transition: opacity 0.3s;">Next →</button>
-      </div>
+          <figcaption>
+            <strong>Figure 1:</strong> CRISP-NAM processes each feature through a dedicated FeatureNet, then projects to
+            risk-specific contributions. The additive structure enables interpretation through shape function plots.
+          </figcaption>
+        </figure>
+
+        <h3>1. FeatureNets: Dedicated Networks Per Feature</h3>
+        <p>
+          Each input feature <d-math>x_i</d-math> is processed by its own neural network, termed a
+          <strong>FeatureNet</strong>:
+        </p>
+        <d-math block>\mathbf{h}_i = f_i(x_i) \in \mathbb{R}^d</d-math>
+        <p>
+          These are standard feedforward networks with tanh activations, dropout for regularization, and optional batch
+          normalization. The output is a <d-math>d</d-math>-dimensional hidden representation.
+        </p>
+        <blockquote>
+          <strong>Design choice:</strong> We use tanh activations because their bounded range helps stabilize the
+          additive aggregation step. ReLU networks can produce unbounded outputs that dominate the sum.
+        </blockquote>
+
+        <h3>2. Risk-Specific Projections</h3>
+        <p>
+          This component distinguishes CRISP-NAM from standard NAMs: each feature can have differential effects across
+          competing risks. For feature <d-math>i</d-math> and risk <d-math>k</d-math>, we learn a separate linear
+          projection:
+        </p>
+        <d-math block>g_{i,k}(\mathbf{h}_i) = \tilde{\mathbf{w}}_{i,k}^\top \mathbf{h}_i</d-math>
+        <p>The projection vectors are <strong>L2-normalized</strong>:</p>
+        <d-math block>\tilde{\mathbf{w}}_{i,k} = \frac{\mathbf{w}_{i,k}}{\|\mathbf{w}_{i,k}\|_2 + \epsilon}</d-math>
+        <p>
+          The normalization constraint ensures that contribution scales are comparable across risks, enabling fair
+          comparison of feature importance between different event types.
+        </p>
+
+        <h3>3. Additive Risk Aggregation</h3>
+        <p>The log-hazard ratio for risk <d-math>k</d-math> is computed as the sum of all feature contributions:</p>
+        <d-math block>\eta_k(\mathbf{x}) = \sum_{i=1}^{p} g_{i,k}(f_i(x_i))</d-math>
+        <p>
+          This preserves the additive structure required for interpretability while permitting complex non-linear
+          effects within each feature.
+        </p>
+
+        <h3>The Complete Hazard Model</h3>
+        <p>The cause-specific hazard for risk <d-math>k</d-math> is:</p>
+        <d-math block>\lambda_k(t|\mathbf{x}) = \lambda_{0k}(t) \cdot \exp(\eta_k(\mathbf{x}))</d-math>
+        <p>
+          We estimate the baseline hazards <d-math>\lambda_{0k}(t)</d-math> post-training using the <strong>Breslow
+            estimator</strong>, enabling absolute risk predictions rather than just relative rankings.
+        </p>
+
+        <hr>
+
+        <h2 id="training">Training: The Partial Likelihood</h2>
+        <p>
+          CRISP-NAM is trained using the Cox partial likelihood, adapted for competing risks. For each event type
+          <d-math>k</d-math>:
+        </p>
+        <d-math block>\mathcal{L}_k = -\sum_{n: E_n = k} \left[ \eta_k(\mathbf{x}_n) - \log\left(\sum_{j: T_j \geq T_n}
+          \exp(\eta_k(\mathbf{x}_j))\right) \right]</d-math>
+        <p>
+          The first term rewards high risk scores for subjects who experienced event <d-math>k</d-math>. The second term
+          (the log-sum-exp over the risk set) penalizes assigning high scores to subjects who did not experience the
+          event at that time.
+        </p>
+
+        <h3>Handling Class Imbalance</h3>
+        <p>
+          Competing risks datasets frequently exhibit severe class imbalance (e.g., mortality may be common while
+          transplantation is rare). We address this with <strong>risk-frequency weighting</strong>:
+        </p>
+        <d-math block>\mathcal{L}_{\text{weighted}} = \sum_{k=1}^{K} \omega_k \cdot \mathcal{L}_k</d-math>
+        <p>
+          where <d-math>\omega_k</d-math> is inversely proportional to the frequency of event <d-math>k</d-math>. This
+          prevents the model from ignoring rare events during optimization.
+        </p>
+
+        <hr>
+
+        <h2 id="interpretability">Interpretability: Shape Functions and Feature Importance</h2>
+        <p>
+          The benefit of CRISP-NAM's additive constraint is <strong>complete interpretability</strong>. For any feature
+          and any risk, we can extract and visualize the shape function:
+        </p>
+        <d-math block>s_{i,k}(x_i) = g_{i,k}(f_i(x_i))</d-math>
+        <p>
+          These plots show exactly how each feature value maps to log-hazard contribution. Positive values increase
+          risk; negative values decrease it. Non-linear patterns such as thresholds, U-shapes, and saturation effects
+          become immediately apparent.
+        </p>
+
+        <h3>Feature Importance</h3>
+        <p>We quantify importance as the mean absolute contribution across the dataset:</p>
+        <d-math block>\mathcal{I}_{i,k} = \frac{1}{N} \sum_{j=1}^{N} \left| s_{i,k}(x_{ij}) \right|</d-math>
+        <p>
+          This provides risk-specific rankings: a feature may be highly predictive for one outcome while having minimal
+          influence on another.
+        </p>
+        <blockquote>
+          <strong>What CRISP-NAM does not capture:</strong> By design, the model excludes feature interactions. This is
+          intentional, as interactions make interpretation exponentially more difficult. With <d-math>p</d-math>
+          features, there are <d-math>O(p^2)</d-math> pairwise interactions, and visualization beyond pairwise terms
+          becomes impractical. We accept some reduction in predictive power in exchange for guaranteed interpretability.
+        </blockquote>
+
+        <hr>
+
+        <h2 id="experiments">Experiments</h2>
+        <p>We evaluated CRISP-NAM on three clinical datasets and one synthetic benchmark:</p>
+
+        <!-- Table Mockup for Distill -->
+        <table>
+          <thead>
+            <tr>
+              <th>Dataset</th>
+              <th>N</th>
+              <th>Features</th>
+              <th>Primary Risk</th>
+              <th>Competing Risk</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>PBC</strong></td>
+              <td>312</td>
+              <td>25</td>
+              <td>Death (45%)</td>
+              <td>Transplant (9%)</td>
+            </tr>
+            <tr>
+              <td><strong>Framingham</strong></td>
+              <td>4,434</td>
+              <td>18</td>
+              <td>CVD (26%)</td>
+              <td>Non-CVD death (18%)</td>
+            </tr>
+            <tr>
+              <td><strong>SUPPORT2</strong></td>
+              <td>9,105</td>
+              <td>42</td>
+              <td>Cancer death (18%)</td>
+              <td>Other death (50%)</td>
+            </tr>
+            <tr>
+              <td><strong>Synthetic</strong></td>
+              <td>30,000</td>
+              <td>12</td>
+              <td>Event 1 (25%)</td>
+              <td>Event 2 (25%)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>We compared against two state-of-the-art black-box models:</p>
+        <ul>
+          <li><strong>DeepHit</strong>: Joint model with shared representations and cause-specific sub-networks</li>
+          <li><strong>Neural Fine-Gray</strong>: Neural extension of the Fine-Gray sub-distribution hazard model</li>
+        </ul>
+
+        <h3>Evaluation Metrics</h3>
+        <ul>
+          <li><strong>TD-AUC</strong>: Time-dependent area under the ROC curve (discrimination)</li>
+          <li><strong>TD-CI</strong>: Time-dependent concordance index (ranking accuracy over time)</li>
+          <li><strong>Brier Score</strong>: Combined measure of calibration and discrimination</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="results">Results: Competitive Performance with Full Interpretability</h2>
+
+        <h3>Discrimination Performance</h3>
+        <p>CRISP-NAM achieves discrimination within 2-5% of DeepHit on clinical datasets:</p>
+        <p><strong>Framingham Heart Study:</strong></p>
+        <ul>
+          <li>At the median time point, CRISP-NAM and DeepHit perform comparably (TD-AUC: 0.832 vs 0.831)</li>
+          <li>Slightly larger gaps appear at earlier and later time horizons</li>
+        </ul>
+        <p><strong>SUPPORT2:</strong></p>
+        <ul>
+          <li>CRISP-NAM <em>exceeds</em> DeepHit for cancer mortality prediction (TD-AUC: 0.855 vs 0.779 at q₂₄)</li>
+          <li>Both models perform well on the more frequent competing risk</li>
+        </ul>
+        <p><strong>PBC:</strong></p>
+        <ul>
+          <li>Both models achieve near-ceiling performance (TD-AUC > 0.95)</li>
+          <li>Practical differences are negligible at this performance level</li>
+        </ul>
+        <p><strong>Synthetic Data:</strong></p>
+        <ul>
+          <li>DeepHit shows a clear advantage (approximately 15% improvement across metrics)</li>
+          <li>The synthetic data generator includes quadratic terms and shared covariate effects that challenge additive
+            model architectures</li>
+        </ul>
+        <blockquote>
+          <strong>The interpretability-accuracy trade-off:</strong> On real clinical data, the performance gap is
+          modest. On synthetic data with built-in interactions, the gap is more substantial. This represents the
+          expected cost of interpretability. For many clinical applications, understanding <em>why</em> a prediction was
+          made justifies a small reduction in discriminative performance.
+        </blockquote>
+
+        <h3>Calibration Limitations</h3>
+        <p>
+          CRISP-NAM's Brier scores are higher than the baselines. This reflects our choice of loss function: the Cox
+          partial likelihood optimizes for <em>ranking</em> (relative risk ordering) rather than <em>probability
+            calibration</em> (absolute risk accuracy). Future work will explore calibration-aware training objectives.
+        </p>
+
+        <hr>
+
+        <h2 id="shape-analysis">Shape Function Analysis</h2>
+        <p>
+          The primary value of CRISP-NAM lies in interpreting learned covariate-risk relationships. Below are highlights
+          from each dataset.
+        </p>
+
+        <h3>Framingham Heart Study</h3>
+        <figure>
+          <img src="figs_optimized/nested_cv_shape_functions_risk_1_framingham.png"
+            alt="Shape functions for CVD Risk in Framingham" style="width: 100%;">
+          <figcaption><strong>Figure 2:</strong> Shape functions for cardiovascular disease (Risk 1) in the Framingham
+            cohort.</figcaption>
+        </figure>
+
+        <p><strong>Expected patterns confirmed:</strong></p>
+        <ul>
+          <li><strong>Glucose</strong>: Steep increase with higher levels, consistent with established CVD research</li>
+          <li><strong>BMI</strong>: Higher values associated with increased cardiovascular risk</li>
+          <li><strong>Smoking status</strong>: Current smokers show elevated risk</li>
+          <li><strong>Sex</strong>: Women exhibit lower cardiovascular risk than men</li>
+          <li><strong>Education</strong>: Inverse relationship, with higher education correlating with lower risk</li>
+        </ul>
+
+        <p><strong>Patterns requiring careful interpretation:</strong></p>
+        <ul>
+          <li><strong>Previous CHD/Angina</strong>: Negative contributions to hazard</li>
+        </ul>
+        <p>
+          This appears paradoxical, as prior cardiac events would typically indicate increased future risk. However,
+          several data characteristics explain this pattern:
+        </p>
+        <ol>
+          <li><strong>Sparsity</strong>: These are rare binary indicators (&lt;10% prevalence). Heavy smoothing
+            regularization can distort effects for low-prevalence features.</li>
+          <li><strong>Selection bias</strong>: The original study excluded severe cases, leaving a
+            healthier-than-expected group among those with positive history.</li>
+          <li><strong>Competing risks censoring</strong>: Subjects who died are removed from future risk sets, which can
+            induce apparent protective effects.</li>
+        </ol>
+        <p>
+          This illustrates why interpretability matters: it reveals patterns requiring domain expert review rather than
+          concealing them within a black-box model.
+        </p>
+
+        <h3>Primary Biliary Cholangitis</h3>
+        <figure>
+          <img src="figs_optimized/nested_cv_shape_functions_risk_1_pbc.png"
+            alt="Shape functions for Risk 1 (Death) in PBC" style="width: 100%;">
+          <img src="figs_optimized/nested_cv_shape_functions_risk_2_pbc.png"
+            alt="Shape functions for Risk 2 (Transplant) in PBC" style="width: 100%;">
+          <figcaption><strong>Figure 3:</strong> Shape functions for death (Risk 1) and transplantation (Risk 2) in PBC
+            patients.</figcaption>
+        </figure>
+
+        <p>The PBC dataset demonstrates divergent covariate effects across risks:</p>
+        <p><strong>Age:</strong></p>
+        <ul>
+          <li>Risk 1 (death): Sigmoid increase with age</li>
+          <li>Risk 2 (transplant): Inverse sigmoid, with transplant likelihood <em>decreasing</em> with age</li>
+        </ul>
+        <p>This reflects clinical practice: organ allocation systems prioritize younger candidates.</p>
+        <p><strong>Bilirubin (serBilir):</strong></p>
+        <ul>
+          <li>Both risks show steep increases at low values, followed by plateaus</li>
+          <li>Elevated bilirubin indicates disease severity, increasing both mortality risk and transplant priority</li>
+        </ul>
+        <p><strong>Ascites:</strong></p>
+        <ul>
+          <li>Negative contribution to both risks, with stronger negative effect for transplant</li>
+          <li>Patients with ascites (fluid accumulation) may be considered too sick for transplant surgery</li>
+        </ul>
+
+        <h3>SUPPORT2</h3>
+        <figure>
+          <img src="figs_optimized/nested_cv_shape_functions_risk_1_support.png"
+            alt="Shape functions for Risk 1 in SUPPORT2" style="width: 100%;">
+          <img src="figs_optimized/nested_cv_shape_functions_risk_2_support.png"
+            alt="Shape functions for Risk 2 in SUPPORT2" style="width: 100%;">
+          <figcaption><strong>Figure 4:</strong> Shape functions for cancer death (Risk 1) and other death (Risk 2) in
+            critically ill patients.</figcaption>
+        </figure>
+
+        <p><strong>Cancer mortality (Risk 1):</strong></p>
+        <ul>
+          <li><strong>Age</strong>: Inverted-U shape, with risk increasing until approximately age 65, then declining
+          </li>
+          <li>This likely reflects competing risks: elderly patients may die from other causes before cancer progression
+          </li>
+        </ul>
+        <p><strong>Non-cancer mortality (Risk 2):</strong></p>
+        <ul>
+          <li><strong>DNR status</strong>: Patients without DNR orders show substantially lower contribution</li>
+          <li>This aligns with clinical expectations: DNR orders typically indicate poor prognosis and advanced disease
+          </li>
+          <li><strong>APS (severity score)</strong>: Sharp increase, as physiological instability strongly predicts
+            mortality</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="positioning">Positioning CRISP-NAM in the Model Landscape</h2>
+        <figure>
+          <img src="figs_optimized/approaches.png" alt="Venn diagram of model capabilities"
+            style="width: 75%; display: block; margin: 0 auto;">
+          <figcaption><strong>Figure 5:</strong> CRISP-NAM uniquely combines interpretability, non-linear modeling, and
+            competing risks capability.</figcaption>
+        </figure>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Interpretable</th>
+              <th>Non-linear</th>
+              <th>Competing Risks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cox PH</td>
+              <td>✓</td>
+              <td>✗</td>
+              <td>✗</td>
+            </tr>
+            <tr>
+              <td>Fine-Gray</td>
+              <td>✓</td>
+              <td>✗</td>
+              <td>✓</td>
+            </tr>
+            <tr>
+              <td>DeepSurv</td>
+              <td>✗</td>
+              <td>✓</td>
+              <td>✗</td>
+            </tr>
+            <tr>
+              <td>SurvNAM / CoxNAM</td>
+              <td>✓</td>
+              <td>✓</td>
+              <td>✗</td>
+            </tr>
+            <tr>
+              <td>DeepHit</td>
+              <td>✗</td>
+              <td>✓</td>
+              <td>✓</td>
+            </tr>
+            <tr>
+              <td>Neural Fine-Gray</td>
+              <td>✗</td>
+              <td>✓</td>
+              <td>✓</td>
+            </tr>
+            <tr>
+              <td><strong>CRISP-NAM</strong></td>
+              <td><strong>✓</strong></td>
+              <td><strong>✓</strong></td>
+              <td><strong>✓</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <p>CRISP-NAM is the first model satisfying all three criteria.</p>
+
+        <hr>
+
+        <h2 id="when-to-use">When to Use CRISP-NAM</h2>
+        <p>CRISP-NAM is particularly suitable when:</p>
+        <ol>
+          <li><strong>Regulatory requirements demand transparency</strong>: FDA guidance and the EU AI Act increasingly
+            require explainable AI in healthcare applications</li>
+          <li><strong>Competing events represent distinct clinical processes</strong>: Understanding differential
+            covariate effects across outcomes informs intervention design</li>
+          <li><strong>Domain experts need to validate model behavior</strong>: Shape functions enable clinical review of
+            learned relationships</li>
+          <li><strong>The goal is association discovery</strong>: While not causal, shape functions reveal patterns
+            warranting further investigation</li>
+        </ol>
+        <p>Consider alternatives when:</p>
+        <ul>
+          <li>Feature interactions are known to be important for the prediction task</li>
+          <li>Maximum discriminative performance is the sole objective</li>
+          <li>Time-varying covariate effects are expected (which would violate the proportional hazards assumption)</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="limitations">Limitations and Future Directions</h2>
+        <p><strong>Current limitations:</strong></p>
+        <ul>
+          <li>The proportional hazards assumption may be violated when covariate effects change over time</li>
+          <li>Feature interactions are excluded by design, which is both a strength (interpretability) and limitation
+            (expressiveness)</li>
+          <li>Calibration performance lags behind discrimination</li>
+        </ul>
+        <p><strong>Future directions:</strong></p>
+        <ul>
+          <li><strong>Temporal FeatureNets</strong>: Allow feature contributions to vary over follow-up time</li>
+          <li><strong>Calibration-aware training</strong>: Incorporate Brier score or proper scoring rules into the loss
+            function</li>
+          <li><strong>Selective interactions</strong>: Add pairwise interaction terms for domain-specified feature pairs
+            while maintaining interpretability for main effects</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="conclusion">Conclusion</h2>
+        <p>
+          CRISP-NAM demonstrates that interpretability and competitive predictive performance are not mutually
+          exclusive, even for complex problems like competing risks survival analysis. By extending Neural Additive
+          Models to handle multiple event types, we provide clinicians and researchers with a tool that achieves strong
+          discrimination while fully explaining its predictions.
+        </p>
+        <p>
+          In high-stakes healthcare applications, understanding why a model makes its predictions is not a luxury but a
+          requirement. CRISP-NAM makes that understanding achievable.
+        </p>
+
+        <hr>
+
+        <h3>Code and Reproducibility</h3>
+        <p>
+          The complete implementation is available at: <br>
+          <strong><a
+              href="https://github.com/VectorInstitute/crisp-nam">github.com/VectorInstitute/crisp-nam</a></strong>
+        </p>
+
+  </d-article>
+
+  <d-appendix>
+    <h3>Appendix: Mathematical Details</h3>
+    <h4>Cumulative Incidence Function</h4>
+    <p>To compute absolute risk predictions, we require the <strong>cumulative incidence function (CIF)</strong>:</p>
+    <d-math block>F_k(t|\mathbf{x}) = \int_0^t S(u|\mathbf{x}) \cdot \lambda_k(u|\mathbf{x}) \, du</d-math>
+    <p>where the overall survival function is:</p>
+    <d-math block>S(t|\mathbf{x}) = \exp\left(-\sum_{k=1}^{K} \int_0^t \lambda_k(u|\mathbf{x}) \, du\right)</d-math>
+    <p>In practice, we discretize time and compute:</p>
+    <d-math block>\hat{F}_k(t|\mathbf{x}) \approx \sum_{t_m \leq t} \hat{S}(t_{m-1}|\mathbf{x}) \cdot
+      \hat{\lambda}_k(t_m|\mathbf{x})</d-math>
+
+    <h4>Breslow Estimator for Baseline Hazard</h4>
+    <p>After training, we estimate the cumulative baseline hazard using:</p>
+    <d-math block>\hat{\Lambda}_{0k}(t) = \sum_{n: T_n \leq t, E_n = k} \frac{1}{\sum_{j: T_j \geq T_n}
+      \exp(\eta_k(\mathbf{x}_j))}</d-math>
+    <p>This non-parametric estimator makes no assumptions about the functional form of the baseline hazard.</p>
+
+    <h3>Acknowledgments</h3>
+    <p>We are grateful to the authors of the datasets and the open source community.</p>
+
+    <div class="citation">
+      <h3>Citation</h3>
+      <pre>@inproceedings{ramachandram2025crispnam,
+  title={CRISP-NAM: Competing Risks Interpretable Survival Prediction 
+         with Neural Additive Models},
+  author={Ramachandram, Dhanesh and Raval, Ananya},
+  booktitle={EXPLIMED 2025 - Second Workshop on Explainable AI 
+             for the Medical Domain},
+  year={2025}
+}</pre>
     </div>
 
-    <figcaption style="margin-top: 20px; text-align: left; max-width: 800px; margin-left: auto; margin-right: auto;">
-      <p>This interactive visualization spans the full width of the screen, demonstrating how to create edge-to-edge content with interactive elements. The carousel above lets users navigate through different concepts, which could represent neuron activations, data visualizations, or any other interactive content.</p>
-    </figcaption>
-  </figure>
-
-  <!-- Regular Width Neural Network Visualization -->
-  <h2 id="neural-network-viz" style="text-align: center;">Regular Width Interactive Visualization</h2>
-  <figure style="margin: 30px auto; max-width: 800px;">
-    <!-- Neural network visualization with regular width -->
-    <div id="neural-network-viz" style="width: 100%; height: 300px; background-color: #e8f4fa; display: flex; justify-content: center; align-items: center; padding: 20px; overflow: hidden; border-radius: 8px; border: 1px solid #d0e6f5;">
-      <!-- Input layer -->
-      <div class="network-layer" style="display: flex; flex-direction: column; align-items: center;">
-        <div style="font-weight: bold; margin-bottom: 10px;">Input</div>
-        <div style="display: flex; flex-direction: column; gap: 15px;">
-          <div class="neuron" style="width: 40px; height: 40px; border-radius: 50%; background-color: #ccc; transition: all 0.3s ease;"></div>
-          <div class="neuron" style="width: 40px; height: 40px; border-radius: 50%; background-color: #ccc; transition: all 0.3s ease;"></div>
-          <div class="neuron" style="width: 40px; height: 40px; border-radius: 50%; background-color: #ccc; transition: all 0.3s ease;"></div>
-        </div>
-      </div>
-
-      <!-- Hidden layers -->
-      <div class="network-layer" style="display: flex; flex-direction: column; align-items: center; margin: 0 40px;">
-        <div style="font-weight: bold; margin-bottom: 10px;">Hidden Layer</div>
-        <div style="display: flex; flex-direction: column; gap: 15px;">
-          <div class="neuron" style="width: 40px; height: 40px; border-radius: 50%; background-color: #ccc; transition: all 0.3s ease;"></div>
-          <div class="neuron" style="width: 40px; height: 40px; border-radius: 50%; background-color: #ccc; transition: all 0.3s ease;"></div>
-          <div class="neuron" style="width: 40px; height: 40px; border-radius: 50%; background-color: #ccc; transition: all 0.3s ease;"></div>
-          <div class="neuron" style="width: 40px; height: 40px; border-radius: 50%; background-color: #ccc; transition: all 0.3s ease;"></div>
-        </div>
-      </div>
-
-      <div class="network-layer" style="display: flex; flex-direction: column; align-items: center; margin: 0 40px;">
-        <div style="font-weight: bold; margin-bottom: 10px;">Hidden Layer</div>
-        <div style="display: flex; flex-direction: column; gap: 15px;">
-          <div class="neuron" style="width: 40px; height: 40px; border-radius: 50%; background-color: #ccc; transition: all 0.3s ease;"></div>
-          <div class="neuron" style="width: 40px; height: 40px; border-radius: 50%; background-color: #ccc; transition: all 0.3s ease;"></div>
-          <div class="neuron" style="width: 40px; height: 40px; border-radius: 50%; background-color: #ccc; transition: all 0.3s ease;"></div>
-        </div>
-      </div>
-
-      <!-- Output layer -->
-      <div class="network-layer" style="display: flex; flex-direction: column; align-items: center;">
-        <div style="font-weight: bold; margin-bottom: 10px;">Output</div>
-        <div style="display: flex; flex-direction: column; gap: 15px;">
-          <div class="neuron output-neuron" style="width: 40px; height: 40px; border-radius: 50%; background-color: #ccc; transition: all 0.3s ease;"></div>
-          <div class="neuron output-neuron" style="width: 40px; height: 40px; border-radius: 50%; background-color: #ccc; transition: all 0.3s ease;"></div>
-        </div>
-      </div>
-    </div>
-
-    <div style="text-align: center; margin-top: 10px;">
-      <button id="activate-network" style="padding: 8px 16px; background-color: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Activate Network</button>
-    </div>
-
-    <figcaption style="margin-top: 20px; text-align: center;">
-      <p>This interactive neural network visualization uses regular width. Click the "Activate Network" button to see a simplified representation of neural activity propagation through the network.</p>
-    </figcaption>
-  </figure>
-
-  <h2 id="conclusion">Conclusion: How did the project create impact?</h2>
-
-  <p>Conclusion on the project contributions</p>
-</d-article>
-
-<d-appendix>
-  <h3 id="acknowledgements">Acknowledgments</h3>
-  <p>
-    We are grateful to x, y, z, and others for extensive feedback on the article.
-  </p>
-
-  <d-footnote-list></d-footnote-list>
-  <d-bibliography src="references.bib"></d-bibliography>
-  <d-citation-list></d-citation-list>
-</d-appendix>
+    <d-footnote-list></d-footnote-list>
+    <d-bibliography src="references.bib"></d-bibliography>
+    <d-citation-list></d-citation-list>
+  </d-appendix>
 
 </body>

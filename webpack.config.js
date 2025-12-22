@@ -22,12 +22,12 @@ function format_debate(base_indent, name) {
       assert(kids.length)
       kids = kids[kids.length - 1].kids
     }
-    kids.push({n: n, text: most, kids:[]})
+    kids.push({ n: n, text: most, kids: [] })
   }
 
   // Dump tree to check consistency
   function dump_tree(indent, list) {
-    for (const {n, text, kids} of list) {
+    for (const { n, text, kids } of list) {
       console.log(indent + n + ': ' + text)
       dump_tree(indent + '  ', kids)
     }
@@ -42,7 +42,7 @@ function format_debate(base_indent, name) {
   function show_line(n, line) {
     const m = line.match(/^([A-Za-z ]+):\s*(.*)$/)
     assert(m, name + ':' + n + ': Bad line: ' + line)
-    kind = {Red: 'red', Blue: 'blue', Judge: 'judge', 'Note for judges': 'note', 'Wikipedia': 'wikipedia', 'Question': 'question'}[m[1]]
+    kind = { Red: 'red', Blue: 'blue', Judge: 'judge', 'Note for judges': 'note', 'Wikipedia': 'wikipedia', 'Question': 'question' }[m[1]]
     assert(kind, name + ':' + n + ': Bad line: ' + line)
     return [kind, m[2]]
   }
@@ -74,7 +74,7 @@ module.exports = {
     "index": "./src/index.js",
   },
   resolve: {
-    extensions: [ ".js", ".html", ".npy", ".json" ]
+    extensions: [".js", ".html", ".npy", ".json"]
   },
   output: {
     path: path.join(__dirname, "public"),
@@ -130,7 +130,8 @@ module.exports = {
     new HtmlWebpackPlugin({
       template: "./src/index.ejs",
       filename: "index.html",
-      chunks: ["index"]
+      chunks: ["index"],
+      minify: false
     }),
     new CopyWebpackPlugin({
       patterns: [

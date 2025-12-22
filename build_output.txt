@@ -1,0 +1,379 @@
+
+> build
+> cross-env NODE_ENV=production webpack --progress
+
+<s> [webpack.Progress] 0% 
+
+<s> [webpack.Progress] 1% setup before run
+<s> [webpack.Progress] 1% setup before run NodeEnvironmentPlugin
+<s> [webpack.Progress] 1% setup before run
+<s> [webpack.Progress] 2% setup run
+<s> [webpack.Progress] 2% setup run webpack-cli
+<s> [webpack.Progress] 2% setup run
+<s> [webpack.Progress] 4% setup normal module factory
+<s> [webpack.Progress] 4% setup normal module factory
+<s> [webpack.Progress] 5% setup context module factory
+<s> [webpack.Progress] 5% setup context module factory
+<s> [webpack.Progress] 6% setup before compile
+<s> [webpack.Progress] 6% setup before compile ProgressPlugin
+<s> [webpack.Progress] 6% setup before compile
+<s> [webpack.Progress] 7% setup compile
+<s> [webpack.Progress] 7% setup compile ExternalsPlugin
+<s> [webpack.Progress] 7% setup compile
+<s> [webpack.Progress] 8% setup compilation
+<s> [webpack.Progress] 8% setup compilation HtmlWebpackPlugin
+<s> [webpack.Progress] 8% setup compilation CopyPlugin
+<s> [webpack.Progress] 8% setup compilation ArrayPushCallbackChunkFormatPlugin
+<s> [webpack.Progress] 8% setup compilation JsonpChunkLoadingPlugin
+<s> [webpack.Progress] 8% setup compilation StartupChunkDependenciesPlugin
+<s> [webpack.Progress] 8% setup compilation ImportScriptsChunkLoadingPlugin
+<s> [webpack.Progress] 8% setup compilation WorkerPlugin
+<s> [webpack.Progress] 8% setup compilation SplitChunksPlugin
+<s> [webpack.Progress] 8% setup compilation ResolverCachePlugin
+<s> [webpack.Progress] 8% setup compilation
+<s> [webpack.Progress] 9% setup compilation
+<s> [webpack.Progress] 9% setup compilation ProgressPlugin
+<s> [webpack.Progress] 9% setup compilation HtmlReplaceWebpackPlugin
+<s> [webpack.Progress] 9% setup compilation ExternalsPlugin
+<s> [webpack.Progress] 9% setup compilation ChunkPrefetchPreloadPlugin
+<s> [webpack.Progress] 9% setup compilation SourceMapDevToolPlugin
+<s> [webpack.Progress] 9% setup compilation JavascriptModulesPlugin
+<s> [webpack.Progress] 9% setup compilation JsonModulesPlugin
+<s> [webpack.Progress] 9% setup compilation AssetModulesPlugin
+<s> [webpack.Progress] 9% setup compilation EntryPlugin
+<s> [webpack.Progress] 9% setup compilation RuntimePlugin
+<s> [webpack.Progress] 9% setup compilation InferAsyncModulesPlugin
+<s> [webpack.Progress] 9% setup compilation DataUriPlugin
+<s> [webpack.Progress] 9% setup compilation FileUriPlugin
+<s> [webpack.Progress] 9% setup compilation CompatibilityPlugin
+<s> [webpack.Progress] 9% setup compilation HarmonyModulesPlugin
+<s> [webpack.Progress] 9% setup compilation AMDPlugin
+<s> [webpack.Progress] 9% setup compilation RequireJsStuffPlugin
+<s> [webpack.Progress] 9% setup compilation CommonJsPlugin
+<s> [webpack.Progress] 9% setup compilation LoaderPlugin
+<s> [webpack.Progress] 9% setup compilation LoaderPlugin
+<s> [webpack.Progress] 9% setup compilation NodeStuffPlugin
+<s> [webpack.Progress] 9% setup compilation APIPlugin
+<s> [webpack.Progress] 9% setup compilation ExportsInfoApiPlugin
+<s> [webpack.Progress] 9% setup compilation WebpackIsIncludedPlugin
+<s> [webpack.Progress] 9% setup compilation ConstPlugin
+<s> [webpack.Progress] 9% setup compilation UseStrictPlugin
+<s> [webpack.Progress] 9% setup compilation RequireIncludePlugin
+<s> [webpack.Progress] 9% setup compilation RequireEnsurePlugin
+<s> [webpack.Progress] 9% setup compilation RequireContextPlugin
+<s> [webpack.Progress] 9% setup compilation ImportPlugin
+<s> [webpack.Progress] 9% setup compilation ImportMetaContextPlugin
+<s> [webpack.Progress] 9% setup compilation SystemPlugin
+<s> [webpack.Progress] 9% setup compilation ImportMetaPlugin
+<s> [webpack.Progress] 9% setup compilation URLPlugin
+<s> [webpack.Progress] 9% setup compilation DefaultStatsFactoryPlugin
+<s> [webpack.Progress] 9% setup compilation DefaultStatsPresetPlugin
+<s> [webpack.Progress] 9% setup compilation DefaultStatsPrinterPlugin
+<s> [webpack.Progress] 9% setup compilation JavascriptMetaInfoPlugin
+<s> [webpack.Progress] 9% setup compilation EnsureChunkConditionsPlugin
+<s> [webpack.Progress] 9% setup compilation RemoveEmptyChunksPlugin
+<s> [webpack.Progress] 9% setup compilation MergeDuplicateChunksPlugin
+<s> [webpack.Progress] 9% setup compilation FlagIncludedChunksPlugin
+<s> [webpack.Progress] 9% setup compilation SideEffectsFlagPlugin
+<s> [webpack.Progress] 9% setup compilation FlagDependencyExportsPlugin
+<s> [webpack.Progress] 9% setup compilation FlagDependencyUsagePlugin
+<s> [webpack.Progress] 9% setup compilation InnerGraphPlugin
+<s> [webpack.Progress] 9% setup compilation MangleExportsPlugin
+<s> [webpack.Progress] 9% setup compilation ModuleConcatenationPlugin
+<s> [webpack.Progress] 9% setup compilation NoEmitOnErrorsPlugin
+<s> [webpack.Progress] 9% setup compilation RealContentHashPlugin
+<s> [webpack.Progress] 9% setup compilation WasmFinalizeExportsPlugin
+<s> [webpack.Progress] 9% setup compilation DeterministicModuleIdsPlugin
+<s> [webpack.Progress] 9% setup compilation DeterministicChunkIdsPlugin
+<s> [webpack.Progress] 9% setup compilation DefinePlugin
+<s> [webpack.Progress] 9% setup compilation TerserPlugin
+<s> [webpack.Progress] 9% setup compilation TemplatedPathPlugin
+<s> [webpack.Progress] 9% setup compilation RecordIdsPlugin
+<s> [webpack.Progress] 9% setup compilation WarnCaseSensitiveModulesPlugin
+<s> [webpack.Progress] 9% setup compilation
+<s> [webpack.Progress] 10% building
+<s> [webpack.Progress] 10% building 0/1 entries 0/0 dependencies 0/0 modules
+<s> [webpack.Progress] 10% building import loader ./node_modules/babel-loader/lib/index.js
+<s> [webpack.Progress] 10% building 0/1 entries 1/1 dependencies 0/1 modules
+<s> [webpack.Progress] 64% building 1/1 entries 5/5 dependencies 5/5 modules
+<s> [webpack.Progress] 65% building
+<s> [webpack.Progress] 69% building finish
+<s> [webpack.Progress] 69% building finish
+<s> [webpack.Progress] 70% sealing finish module graph
+<s> [webpack.Progress] 70% sealing finish module graph ResolverCachePlugin
+<s> [webpack.Progress] 70% sealing finish module graph InferAsyncModulesPlugin
+<s> [webpack.Progress] 70% sealing finish module graph FlagDependencyExportsPlugin
+<s> [webpack.Progress] 70% sealing finish module graph InnerGraphPlugin
+<s> [webpack.Progress] 70% sealing finish module graph WasmFinalizeExportsPlugin
+<s> [webpack.Progress] 70% sealing finish module graph
+<s> [webpack.Progress] 70% sealing plugins
+<s> [webpack.Progress] 70% sealing plugins WarnCaseSensitiveModulesPlugin
+<s> [webpack.Progress] 70% sealing plugins
+<s> [webpack.Progress] 71% sealing dependencies optimization
+<s> [webpack.Progress] 71% sealing dependencies optimization SideEffectsFlagPlugin
+<s> [webpack.Progress] 71% sealing dependencies optimization FlagDependencyUsagePlugin
+<s> [webpack.Progress] 71% sealing dependencies optimization
+<s> [webpack.Progress] 71% sealing after dependencies optimization
+<s> [webpack.Progress] 71% sealing after dependencies optimization
+<s> [webpack.Progress] 72% sealing chunk graph
+<s> [webpack.Progress] 72% sealing chunk graph
+<s> [webpack.Progress] 73% sealing after chunk graph
+<s> [webpack.Progress] 73% sealing after chunk graph
+<s> [webpack.Progress] 73% sealing optimizing
+<s> [webpack.Progress] 73% sealing optimizing
+<s> [webpack.Progress] 74% sealing module optimization
+<s> [webpack.Progress] 74% sealing module optimization
+<s> [webpack.Progress] 75% sealing after module optimization
+<s> [webpack.Progress] 75% sealing after module optimization
+<s> [webpack.Progress] 75% sealing chunk optimization
+<s> [webpack.Progress] 75% sealing chunk optimization EnsureChunkConditionsPlugin
+<s> [webpack.Progress] 75% sealing chunk optimization RemoveEmptyChunksPlugin
+<s> [webpack.Progress] 75% sealing chunk optimization MergeDuplicateChunksPlugin
+<s> [webpack.Progress] 75% sealing chunk optimization SplitChunksPlugin
+<s> [webpack.Progress] 75% sealing chunk optimization RemoveEmptyChunksPlugin
+<s> [webpack.Progress] 75% sealing chunk optimization
+<s> [webpack.Progress] 76% sealing after chunk optimization
+<s> [webpack.Progress] 76% sealing after chunk optimization
+<s> [webpack.Progress] 77% sealing module and chunk tree optimization
+<s> [webpack.Progress] 77% sealing module and chunk tree optimization PersistentChildCompilerSingletonPlugin
+<s> [webpack.Progress] 77% sealing module and chunk tree optimization
+<s> [webpack.Progress] 77% sealing after module and chunk tree optimization
+<s> [webpack.Progress] 77% sealing after module and chunk tree optimization
+<s> [webpack.Progress] 78% sealing chunk modules optimization
+<s> [webpack.Progress] 78% sealing chunk modules optimization ModuleConcatenationPlugin
+<s> [webpack.Progress] 78% sealing chunk modules optimization
+<s> [webpack.Progress] 78% sealing after chunk modules optimization
+<s> [webpack.Progress] 78% sealing after chunk modules optimization
+<s> [webpack.Progress] 79% sealing module reviving
+<s> [webpack.Progress] 79% sealing module reviving RecordIdsPlugin
+<s> [webpack.Progress] 79% sealing module reviving
+<s> [webpack.Progress] 80% sealing before module ids
+<s> [webpack.Progress] 80% sealing before module ids
+<s> [webpack.Progress] 80% sealing module ids
+<s> [webpack.Progress] 80% sealing module ids DeterministicModuleIdsPlugin
+<s> [webpack.Progress] 80% sealing module ids
+<s> [webpack.Progress] 81% sealing module id optimization
+<s> [webpack.Progress] 81% sealing module id optimization
+<s> [webpack.Progress] 82% sealing module id optimization
+<s> [webpack.Progress] 82% sealing module id optimization
+<s> [webpack.Progress] 82% sealing chunk reviving
+<s> [webpack.Progress] 82% sealing chunk reviving RecordIdsPlugin
+<s> [webpack.Progress] 82% sealing chunk reviving
+<s> [webpack.Progress] 83% sealing before chunk ids
+<s> [webpack.Progress] 83% sealing before chunk ids
+<s> [webpack.Progress] 84% sealing chunk ids
+<s> [webpack.Progress] 84% sealing chunk ids DeterministicChunkIdsPlugin
+<s> [webpack.Progress] 84% sealing chunk ids
+<s> [webpack.Progress] 84% sealing chunk id optimization
+<s> [webpack.Progress] 84% sealing chunk id optimization FlagIncludedChunksPlugin
+<s> [webpack.Progress] 84% sealing chunk id optimization
+<s> [webpack.Progress] 85% sealing after chunk id optimization
+<s> [webpack.Progress] 85% sealing after chunk id optimization
+<s> [webpack.Progress] 86% sealing record modules
+<s> [webpack.Progress] 86% sealing record modules RecordIdsPlugin
+<s> [webpack.Progress] 86% sealing record modules
+<s> [webpack.Progress] 86% sealing record chunks
+<s> [webpack.Progress] 86% sealing record chunks RecordIdsPlugin
+<s> [webpack.Progress] 86% sealing record chunks
+<s> [webpack.Progress] 87% sealing module hashing
+<s> [webpack.Progress] 87% sealing module hashing
+<s> [webpack.Progress] 87% sealing code generation
+<s> [webpack.Progress] 87% sealing code generation
+<s> [webpack.Progress] 88% sealing runtime requirements
+<s> [webpack.Progress] 88% sealing runtime requirements
+<s> [webpack.Progress] 89% sealing hashing
+<s> [webpack.Progress] 89% sealing hashing
+<s> [webpack.Progress] 89% sealing after hashing
+<s> [webpack.Progress] 89% sealing after hashing
+<s> [webpack.Progress] 90% sealing record hash
+<s> [webpack.Progress] 90% sealing record hash
+<s> [webpack.Progress] 91% sealing module assets processing
+<s> [webpack.Progress] 91% sealing module assets processing
+<s> [webpack.Progress] 91% sealing chunk assets processing
+<s> [webpack.Progress] 91% sealing chunk assets processing
+<s> [webpack.Progress] 92% sealing asset processing
+<s> [webpack.Progress] 92% sealing asset processing CopyPlugin
+<s> [webpack.Progress] 92% sealing asset processing PersistentChildCompilerSingletonPlugin
+<s> [webpack.Progress] 92% sealing asset processing TerserPlugin
+<s> [webpack.Progress] 92% sealing asset processing SourceMapDevToolPlugin
+<s> [webpack.Progress] 92% sealing asset processing SourceMapDevToolPlugin
+<s> [webpack.Progress] 92% sealing asset processing SourceMapDevToolPlugin index.bundle.js generate SourceMap
+<s> [webpack.Progress] 92% sealing asset processing SourceMapDevToolPlugin index.bundle.js generated SourceMap
+<s> [webpack.Progress] 92% sealing asset processing SourceMapDevToolPlugin resolve sources
+<s> [webpack.Progress] 92% sealing asset processing SourceMapDevToolPlugin index.bundle.js attach SourceMap
+<s> [webpack.Progress] 92% sealing asset processing SourceMapDevToolPlugin index.bundle.js attached SourceMap
+<s> [webpack.Progress] 92% sealing asset processing SourceMapDevToolPlugin
+<s> [webpack.Progress] 92% sealing asset processing HtmlWebpackPlugin
+<s> [webpack.Progress] 92% sealing asset processing HtmlWebpackPlugin
+<s> [webpack.Progress] 92% sealing asset processing HtmlWebpackPlugin resolve sources
+<s> [webpack.Progress] 92% sealing asset processing HtmlWebpackPlugin
+<s> [webpack.Progress] 92% sealing asset processing RealContentHashPlugin
+<s> [webpack.Progress] 92% sealing asset processing
+<s> [webpack.Progress] 93% sealing after asset optimization
+<s> [webpack.Progress] 93% sealing after asset optimization
+<s> [webpack.Progress] 93% sealing recording
+<s> [webpack.Progress] 93% sealing recording
+<s> [webpack.Progress] 94% sealing after seal
+<s> [webpack.Progress] 94% sealing after seal
+<s> [webpack.Progress] 99% done plugins
+<s> [webpack.Progress] 99% done plugins
+<s> [webpack.Progress] 99% 
+
+<s> [webpack.Progress] 99% cache begin idle
+<s> [webpack.Progress] 99% cache begin idle
+<s> [webpack.Progress] 100% 
+
+<s> [webpack.Progress] 99% cache shutdown
+<s> [webpack.Progress] 99% cache shutdown
+<s> [webpack.Progress] 100% 
+
+assets by status 6 MiB [cached] 37 assets
+orphan modules 11.8 KiB [orphan] 4 modules
+./src/index.js + 4 modules 12.1 KiB [built] [code generated]
+
+ERROR in Error: Parse Error: < t + \Delta t, E = k \mid \mathbf{x})}{\Delta t}$$
+  
+    <p><strong>Fine-Gray sub-distribution model</strong> <d-cite key="fine1999pr  oportional"></d-cite>: Directly accounts for competing events by maintaining s  ubjects who experience competing risks within the risk set.</p>
+  
+    <h3>Deep Survival Models for Competing Risks</h3>
+    <p>DeepHit <d-cite key="lee2018deephit"></d-cite> uses a shared representati  on network followed by cause-specific sub-networks. Neural Fine Gray <d-cite k  ey="jeanselme2023neural"></d-cite> extends the Fine-Gray sub-distribution mode  l using neural networks. Despite these advances, a key limitation is their lac  k of interpretability.</p>
+  
+    <figure class="l-screen">
+      <img src="figs_optimized/approaches.png" alt="Venn diagram situating CRISP  -NAM against existing deep survival methods" style="width: 75%; display: block  ; margin: 0 auto;">
+      <figcaption>Venn diagram situating CRISP-NAM against existing deep surviva  l methods</figcaption>
+    </figure>
+  
+    <h2 id="architecture">Model Architecture</h2>
+    <p>CRISP-NAM extends Neural Additive Models to the competing risks survival   analysis setting while preserving feature-level interpretability. The architec  ture consists of three primary components.</p>
+  
+    <figure class="l-screen">
+      <div style="text-align: center;">
+        <!-- Assuming arch-diag was a TikZ figure, check if an image exists or p  laceholder needed. -->
+        <!-- Since no arch-diag.png was in the file list, we might need to skip   or describe it. 
+             Wait, there was no arch-diag.png in the moved files list.
+             The prompt said "create ... using instrcutions provided in this rep  ository".
+             The text references `\input{arch-diag}` which is a tex file. 
+             I do not have a rendered image for it. 
+             I will add a placeholder note or skip it if I can't render it.
+             Actually, looking at the file list again: 'arch-diag.tex'. No png.
+             I will omit the image but describe it in text as per the section co  ntent.
+        -->
+        <p><em>(Diagram of CRISP-NAM architecture: Features -> FeatureNets -> Ri  sk-Specific Projections -> Additive Risk Aggregation)</em></p>
+      </div>
+      <figcaption>CRISP-NAM architecture showing the flow from input features th  rough neural networks for two competing risk predictions.</figcaption>
+    </figure>
+  
+    <h3>Neural Additive Model (FeatureNet)</h3>
+    <p>Each input feature $x_i$ is processed by its own dedicated neural network   $f_i(\cdot)$:</p>
+    $$\mathbf{h}_i = f_i(x_i) \in \mathbb{R}^d$$
+    <p>where $d$ is the dimension of the hidden representation.</p>
+  
+    <h3>Risk-Specific Projections</h3>
+    <p>For each feature $i$ and competing risk $k$, a separate linear projection   transforms the feature representation to its contribution to the log-hazard r  atio:</p>
+    $$g_{i,k}(\mathbf{h}_i) = \tilde{\mathbf{w}}_{i,k}^T \mathbf{h}_i$$
+    <p>This normalization constraint ensures that all projection vectors operate   on the same scale.</p>
+  
+    <h3>Additive Risk Aggregation</h3>
+    <p>The cause-specific log-hazard ratio for risk $k$ is computed as the sum o  f individual feature contributions:</p>
+    $$\eta_k(\mathbf{x}) = \sum_{i=1}^{p} g_{i,k}(f_i(x_i))$$
+  
+    <h3>Cause-Specific Hazards Approach</h3>
+    <p>We parameterize each cause-specific hazard using a Cox-type model:</p>
+    $$\lambda_k(t|\mathbf{x}) = \lambda_{0k}(t)\exp(\eta_k(\mathbf{x}))$$
+  
+    <h3>Prediction of Absolute Risks</h3>
+    <p>To predict the cumulative incidence function (CIF) for each competing eve  nt, we use:</p>
+    $$F_k(t|\mathbf{x}) = \int_0^t S(u|\mathbf{x}) \,\lambda_k(u|\mathbf{x}) \,   du$$
+  
+    <h2 id="experiments">Experiments</h2>
+    
+    <h3>Datasets</h3>
+    <ul>
+      <li><strong>Primary Biliary Cholangitis (PBC)</strong>: 312 patients, 25 c  ovariates. Primary endpoint: mortality, competing risk: transplant <d-cite key  ="Dickson1989"></d-cite>.</li>
+      <li><strong>Framingham Heart Study</strong>: 4,434 male participants, 18 b  aseline covariates. Focus: CVD risk, competing risk: death from non-CVD causes   <d-cite key="kannel1979diabetes"></d-cite>.</li>
+      <li><strong>SUPPORT2 Dataset</strong>: 9,105 critically ill hospitalized a  dults, 42 variables. Objective: prognostic models for survival <d-cite key="su  pport1995controlled"></d-cite>.</li>
+      <li><strong>Synthetic Dataset</strong>: 30,000 rows, 12-dimensional featur  e vector. Two competing risks with distinct but overlapping covariate effects   <d-cite key="lee2018deephit"></d-cite>.</li>
+    </ul>
+  
+    <h3>Experimental Setup</h3>
+    <p>The CRISP-NAM model is implemented using PyTorch. We employed nested cros  s-validation (5-fold outer, 5-fold inner) for hyperparameter optimization and   model evaluation. Metrics used: Time-Dependent Area-Under-the-Curve (TD-AUC),   Time-Dependent Concordance Index (TD-CI), and Brier Score (BS).</p>
+  
+    <h2 id="results">Results and Discussion</h2>
+  
+    <p>CRISP-NAM demonstrates competitive discrimination with the added benefit   of interpretability. It achieves discrimination metrics within 2-5% of DeepHit   on clinical datasets.</p>
+  
+    <p><strong>Table 1</strong>. Comparative performance metrics (TD-AUC, TD-CI,   Brier Score) show CRISP-NAM performs competitively against Neural Fine Gray (  NFG) and DeepHit, particularly on real-world datasets like FHS and SUPPORT2.</  p>
+  
+    <h2 id="interpretability">Interpretability Analysis</h2>
+    <p>CRISP-NAM can generate <em>shape functions plots</em> to visualize the (n  on-linear) contribution of each feature to the prediction.</p>
+    
+    <h3>Framingham Heart Study Dataset</h3>
+    <figure class="l-screen">
+      <img src="figs_optimized/nested_cv_shape_functions_risk_1_framingham.png"   alt="Shape functions for Risk 1 (CVD) in Framingham dataset" style="width: 100  %;">
+      <figcaption>Shape functions for the top-10 important features for CVD Risk   in Framingham dataset.</figcaption>
+    </figure>
+  
+    <figure class="l-screen">
+      <img src="figs_optimized/nested_cv_shape_functions_risk_2_framingham.png"   alt="Shape functions for Risk 2 (Non-CVD Death) in Framingham dataset" style="  width: 100%;">
+      <figcaption>Shape functions for the top-10 important features for Non-CVD   Death in Framingham dataset.</figcaption>
+    </figure>
+    
+    <p>For Risk 1 (CVD), <code>GLUCOSE</code> and <code>BMI</code> show steep in  creases, associating higher blood glucose and BMI with higher CVD risk. Shape   plots also reveal that patients with diabetes, on hypertension medication, and   current smokers have higher risk.</p>
+  
+    <figure class="l-screen">
+        <div style="display: flex; justify-content: space-between;">
+          <img src="figs_optimized/nested_cv_feature_importance_risk_1_framingha  m.png" style="width: 48%;" alt="Feature Importance Risk 1">
+          <img src="figs_optimized/nested_cv_feature_importance_risk_2_framingha  m.png" style="width: 48%;" alt="Feature Importance Risk 2">
+        </div>
+        <figcaption>Feature Importances for Framingham Dataset (Risk 1 Left, Ris  k 2 Right).</figcaption>
+    </figure>
+  
+    <h3>Primary Biliary Cholangitis (PBC) Dataset</h3>
+    <figure class="l-screen">
+      <img src="figs_optimized/nested_cv_shape_functions_risk_1_pbc.png" alt="Sh  ape functions for Risk 1 in PBC dataset" style="width: 100%;">
+      <br>
+      <img src="figs_optimized/nested_cv_shape_functions_risk_2_pbc.png" alt="Sh  ape functions for Risk 2 in PBC dataset" style="width: 100%;">
+      <figcaption>Shape functions for Risk 1 (Death) and Risk 2 (Transplant) in   PBC dataset.</figcaption>
+    </figure>
+    
+    <p>For Risk 1 (Death), <code>age</code> exhibits a Sigmoid-shaped curve. <co  de>alkaline</code> displays sharp increases. For Risk 2 (Transplant), <code>ag  e</code> exhibits an inverse sigmoidal shape, signifying transplantation risk   decreases as patients progress with age.</p>
+  
+    <h3>SUPPORT2 Dataset</h3>
+    <figure class="l-screen">
+      <img src="figs_optimized/nested_cv_shape_functions_risk_1_support.png" alt  ="Shape functions for Risk 1 in SUPPORT2 dataset" style="width: 100%;">
+      <br>
+      <img src="figs_optimized/nested_cv_shape_functions_risk_2_support.png" alt  ="Shape functions for Risk 2 in SUPPORT2 dataset" style="width: 100%;">
+      <figcaption>Shape functions for Risk 1 (Cancer Death) and Risk 2 (Other De  ath) in SUPPORT2 dataset.</figcaption>
+    </figure>
+    
+    <p>For Risk 1, <code>age</code> shows increasing risk of cancer-related deat  h up to ~65 years. <code>race_black</code> exhibits a slight negative contribu  tion, which may indicate data biases as it contradicts some epidemiological ev  idence.</p>
+  
+    <h2 id="conclusion">Conclusion</h2>
+    <p>We introduce CRISP-NAM, a deep survival model that simultaneously address  es competing risks in survival analysis while remaining inherently interpretab  le. Our model demonstrates competitive discriminative performance on real-worl  d clinical data and uniquely reveals covariate effects through intuitive shape   function plots.</p>
+  
+  </d-article>
+  
+  <d-appendix>
+    <h3>Acknowledgments</h3>
+    <p>We are grateful to the authors of the datasets and the open source commun  ity.</p>
+  
+    <d-footnote-list></d-footnote-list>
+    <d-bibliography src="references.bib"></d-bibliography>
+    <d-citation-list></d-citation-list>
+  </d-appendix>
+  
+  </body>
+  
+  - htmlparser.js:255 HTMLParser.parse
+    [crisp-nam-blogpost]/[html-minifier-terser]/src/htmlparser.js:255:15
+  
+  - task_queues:95 process.processTicksAndRejections
+    node:internal/process/task_queues:95:5
+  
+  - htmlminifier.js:1282 async minify
+    [crisp-nam-blogpost]/[html-minifier-terser]/src/htmlminifier.js:1282:3
+  
+  - htmlminifier.js:1365 async exports.minify
+    [crisp-nam-blogpost]/[html-minifier-terser]/src/htmlminifier.js:1365:16
+
+webpack 5.104.1 compiled with 1 error in 936 ms
